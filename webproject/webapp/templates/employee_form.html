@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Employee Form{% endblock %}
+
+{% block content %}
+<div class="card shadow p-4">
+  <h3 class="mb-3">{{ form.instance.pk|yesno:"Update Employee,Add Employee" }}</h3>
+  <form method="post" class="needs-validation">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">💾 Save</button>
+    <a href="{% url 'employee_list' %}" class="btn btn-secondary">⬅ Back</a>
+  </form>
+</div>
+{% endblock %}
